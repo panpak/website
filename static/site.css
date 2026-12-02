@@ -111,6 +111,8 @@ nav a[aria-current] { font-weight: 700; }
 .document h1 { max-width: none; }
 .document h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-top: 2rem; }
 .document p, .document li { margin-block: .8rem; }
+.document td:first-child { padding-left: 0; }
+.document th + th, .document td + td { padding-left: .75rem; text-align: right; }
 .document pre { padding: 1rem; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); }
 .diagram-legend { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
 .diagram-legend span { display: inline-flex; align-items: center; gap: .35rem; }
