@@ -35,9 +35,24 @@ Measured on 2 December 2026. Each cell gives the lowest and highest of three rou
 
 ## The previous version stays for a while
 
-The disk figures above are taken right after the update. At that point Panpak still keeps the previous version, on purpose: it keeps it until the new version has worked, so you can go back. You can also ask Panpak to always keep it, with `panpak keep-previous`. A version is proven after 3 good starts. A start is good when the app runs for 20 seconds or more and is not ended by a signal that you or the system sent. Flatpak removes the previous commit, so its repository shrinks. [Format, section 6.10](https://github.com/panpak/panpak/blob/037f4b1020f0b2fa3847f19d96220b75fe68a103/PANPAK-FORMAT.md#610-kept-versions-and-the-outcome-of-starts-normative-for-what-is-kept-and-when-a-person-is-asked-the-mechanism-is-informative)
+Disk change for the Kdenlive update from 26.08.2 to 26.08.3, against the size before the update:
 
-## Conditions
+- **Panpak, right after the update: +532.5 MB.** It keeps the previous version, on purpose: it keeps it until the new version has worked, so you can go back.
+- **Panpak, once the new version is proven: +1.3 MB.** A version is proven after 3 good starts. This number is derived and comes from one session.
+- **Flatpak: −6.0 MB.** It removes the previous version right away, so its repository shrinks. Three rounds. [Data](https://github.com/panpak/panpak/tree/037f4b1020f0b2fa3847f19d96220b75fe68a103/docs/bench-data/updates-2026-12-02)
+
+A start is good when the app runs for 20 seconds or more and is not ended by a signal that you or the system sent. You can also ask Panpak to always keep the previous version, with `panpak keep-previous`. [Format, section 6.10](https://github.com/panpak/panpak/blob/037f4b1020f0b2fa3847f19d96220b75fe68a103/PANPAK-FORMAT.md#610-kept-versions-and-the-outcome-of-starts-normative-for-what-is-kept-and-when-a-person-is-asked-the-mechanism-is-informative)
+
+### How the Panpak figure after the proof was measured
+
+- On 2 December 2026, on a Fedora Silverblue 45 virtual machine with 4 vCPU, with Panpak at commit `ba52df6`. One session.
+- Measured: the whole Panpak data folder, app data included.
+- A person started Kdenlive from the menu and closed it from its window, three times. After the third start ended, Panpak removed the previous version.
+- Other apps had been installed in the meantime, so the figure is derived: the size right after the update, minus what the whole folder lost between the moment before the first start and the end of that removal, compared with the size before the update. The other apps were not started in between.
+
+[Data and method](https://github.com/panpak/panpak/tree/6674bda9f627638e1f30f071d1a8927cf3409f52/docs/bench-data/disk-2026-12-02)
+
+## Conditions of the update tables
 
 - One Fedora Silverblue 45 virtual machine with 4 vCPU, kernel 7.3.4. Flatpak 1.18.4.
 - Panpak at commit `5923f89`. Between it and `ba52df6`, the download, the patches, the apply and the collection of the store are the same. The way a new version finds its libraries changed for the libglvnd family. [Check](https://github.com/panpak/panpak/blob/037f4b1020f0b2fa3847f19d96220b75fe68a103/docs/bench-data/readme-2026-12-02/update-code-check.txt)
