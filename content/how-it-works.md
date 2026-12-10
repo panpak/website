@@ -26,9 +26,19 @@ description = "Follow a Linux app from source or AppImage to a signed Panpak pac
 
 {{ workflow(slug="from-package-to-user", title="From package to user", width=2014, height=4200) }}
 
-1. Get the signed package from the author’s website or release page. General catalogs, distribution-tested channels and store integration are planned. Panpak verifies the signature, then checks the publisher’s key against the app’s domain or a key supplied with `--expect-key`. Confirmation through a distribution catalog is planned.
-2. The publisher check has three results: **contradicted (install stops)**, **not confirmed (the key is shown and the user decides)**, **confirmed**. Review the publisher, permissions and update source before accepting. If you decline, installation ends. If you accept, Panpak installs the app and records where to get updates.
+1. Get the signed package from the author’s website or release page. `panpak install` also takes the address of a package (`https://...`): then only the files that are not already on this computer are downloaded, so a second app built on the same image does not download the toolkit and the translations again. General catalogs, distribution-tested channels and store integration are planned. Panpak verifies the signature, then checks the publisher’s key against the app’s domain or a key supplied with `--expect-key`. Confirmation through a distribution catalog is planned.
+2. The publisher check has three results: **contradicted (install stops)**, **not confirmed (the key is shown and the user decides)**, **confirmed**. Review the publisher, permissions and update source before accepting. If you decline, installation ends. If you accept, Panpak installs the app and records where to get updates. For an app built from source, only the translations of your languages and English are downloaded. If you start using another language, its translations arrive with the app’s next update. To get them at once: `panpak repair <app-id>`. To keep every language: `panpak config set translations.languages "*"`
 3. Panpak looks for updates at the recorded source and checks the signature, publisher and permissions. It asks before granting new permissions. A failed check or a declined change keeps the installed version. An accepted update takes effect when the app closes.
+
+## Keeping apps up to date
+
+`panpak update --all` checks every installed app. A version that asks for new permissions waits for you: accept it with `panpak update <app-id>`. The command exits with status 1 if an update fails.
+
+If a new version of an app needs a newer Panpak, the app keeps working at the version you have. Panpak tells you once and explains how to update it. It checks again a week later, or after you update Panpak.
+
+Once a day, Panpak also reads part of the installed files to find damaged ones. It leaves the memory cache as it found it, so this check does not push your apps out of memory.
+
+[Source: updates](https://github.com/panpak/panpak/blob/3a2f5bf96d0f2978b05424bd649fa7db06cb8581/docs/UPDATES.md)
 
 ## When an app does not start
 

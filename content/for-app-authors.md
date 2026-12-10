@@ -19,6 +19,8 @@ export PATH="$PWD/target/x86_64-unknown-linux-musl/release:$PATH"
 panpak key new
 ```
 
+To update Panpak later, run `git pull` and then `./build.sh` in the same folder. The background jobs use the new copy too.
+
 ## From an AppImage
 
 Substitute your local AppImage filename and app ID. Conversion packs and signs the result with your key. Inspect it to see its permissions. The recorded origin identifies the input AppImage, and the signature identifies you as the converter.
@@ -47,3 +49,7 @@ panpak inspect editor.panpak
 ```
 
 The source-build notes describe the recipes tested for GNOME Text Editor, qBittorrent and Ghostty, including how the builds collect libraries and plug-ins. [Source-build notes](https://github.com/panpak/panpak/blob/main/docs/SOURCE-BUILD.md)
+
+An app built from source follows the language of your session: the build puts the translations that its programs use into the package.
+
+A built package also carries the C library of its build image, and the Wayland libraries when the app uses Wayland. They are used only where the system’s are too old. For this, the build points the app’s programs to a loader at `/t/.farm/loader`. Character conversion still uses the system’s modules. In tests on 6 December 2026, a package built on Debian 14 ran on Ubuntu 24.04 and AlmaLinux 10. [Test notes](https://github.com/panpak/panpak/blob/3a2f5bf96d0f2978b05424bd649fa7db06cb8581/docs/SOURCE-BUILD.md?plain=1#L257-L260) · [Exact rules](https://github.com/panpak/panpak/blob/3a2f5bf96d0f2978b05424bd649fa7db06cb8581/PANPAK-FORMAT.md#77-the-glibc-wayland-glib-and-enchant-families-normative)

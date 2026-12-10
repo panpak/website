@@ -12,3 +12,7 @@ The Panpak logo was designed by fabrizio (fabx-dev). The mascot images were gene
 Edit the Mermaid sources in `static/images/diagrams/`, then run `python3 scripts/render-diagrams.py` with Docker and Python 3 with Pillow installed. The script runs a pinned Mermaid CLI and regenerates the full-size and 1120-pixel PNG and WebP files used on “How it works”. The shared renderer settings are in `scripts/mermaid-config.json`.
 
 For a planned feature that now exists, remove the “Planned” prefix and the `:::planned` class on its source line to use the default blue box. Review any planned connections and update the walk-through in `content/how-it-works.md` in the same change.
+
+## License
+
+Texts and workflow diagrams: CC BY 4.0. Templates, CSS and scripts: MIT. Copyright 2026 The panpak Authors. The fonts have their own license (SIL OFL 1.1). The name “Panpak”, the logo and the mascot images are not covered. See [LICENSE](LICENSE).
