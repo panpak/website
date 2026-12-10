@@ -87,6 +87,7 @@ td:last-child, th:last-child { text-align: right; }
 #status > p + h3 { margin-top: 2rem; }
 main > h2 { margin-top: 2.5rem; }
 footer { border-top: 1px solid var(--line); margin-top: 3rem; padding: 1.3rem 0; color: var(--muted); }
+footer .bar { flex-wrap: wrap; row-gap: .4rem; }
 .eyebrow { margin-bottom: 1rem; }
 .return { display: inline-block; margin-top: 1.5rem; }
 @media (max-width: 650px) {

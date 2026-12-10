@@ -54,6 +54,6 @@
     <nav aria-label="Main"><a href="/how-it-works/"{% if current_path | default(value="") == "/how-it-works/" %} aria-current="page"{% endif %}>How it works</a><a href="/principles/"{% if current_path | default(value="") == "/principles/" %} aria-current="page"{% endif %}>Principles</a><a href="/for-app-authors/"{% if current_path | default(value="") == "/for-app-authors/" %} aria-current="page"{% endif %}>For app authors</a><a href="/security/"{% if current_path | default(value="") == "/security/" %} aria-current="page"{% endif %}>Security</a><a href="/faq/"{% if current_path | default(value="") == "/faq/" %} aria-current="page"{% endif %}>FAQ</a><a href="https://github.com/panpak/panpak">Source code</a></nav>
   </div></header>
   <main id="main" class="wrap">{% block main %}{% endblock %}</main>
-  <footer><div class="wrap bar"><strong>Panpak</strong><span>Linux application packaging</span></div></footer>
+  <footer><div class="wrap bar"><strong>Panpak</strong><span>Linux application packaging</span><nav aria-label="Legal"><a href="/privacy/"{% if current_path | default(value="") == "/privacy/" %} aria-current="page"{% endif %}>Privacy</a><a href="/licenses/"{% if current_path | default(value="") == "/licenses/" %} aria-current="page"{% endif %}>Licenses</a><a href="https://github.com/panpak/panpak/blob/main/TRADEMARKS.md">Trademarks</a></nav></div></footer>
 </body>
 </html>
