@@ -30,6 +30,8 @@ panpak convert Etcher.AppImage --id io.example.app -o app.panpak
 panpak inspect app.panpak
 ```
 
+A converted LibreOffice 26.8 opens its window at the first start. Its AppImage names a program that exits at the first start with the code 81 (“start me again”). So `convert` uses the start script that LibreOffice’s authors put next to it, which starts the program again. Checked on Ubuntu 24.04: the first start opens Writer, with no warning. [Source: changelog](https://github.com/panpak/panpak/blob/dea264a11e4fcc6cf8c260adc3e636bf3403580d/CHANGELOG.md)
+
 If you already have an unpacked tree and manifest, the quick start builds an example directory called `hello` with a separate key called `hello.key`. After preparing those inputs, pack it directly.
 
 ```sh
